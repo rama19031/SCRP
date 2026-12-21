@@ -16,8 +16,9 @@ jobs:
         run: |
           wget https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
           tar -xzf pawnc-3.10.10-linux.tar.gz
-          chmod +x pawncc
-          ls -la
+          find . -name pawncc -type f -exec cp {} ./pawncc \;
+          chmod +x ./pawncc
+          ./pawncc --version
 
       - name: Compile SC-RP v0.21
         run: |
