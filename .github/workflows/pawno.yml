@@ -1,0 +1,29 @@
+name: Compile SC-RP Lama
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download pawncc 3.2.3664 - WAJIB VERSI INI
+        run: |
+          wget https://github.com/pawn-lang/compiler/releases/download/v3.2.3664/pawnc-3.2.3664-linux.tar.gz
+          tar -xzf pawnc-3.2.3664-linux.tar.gz
+          chmod +x pawncc
+
+      - name: Compile SC-RP v0.21
+        run: |
+          ./pawncc gamemodes/scrp.pwn -o gamemodes/scrp.amx -i pawno/include -;+ -(+ -d0 -Z-
+
+      - name: Upload AMX
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrp-amx
+          path: gamemodes/*.amx
