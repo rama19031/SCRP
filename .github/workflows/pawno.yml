@@ -3,7 +3,6 @@ name: Compile SC-RP Lama
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:
 
 jobs:
   compile:
@@ -21,13 +20,12 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Download YSI - Buat foreach
+      - name: Ganti foreach ke standalone - Biar gak butuh YSI
         run: |
-          git clone --depth 1 https://github.com/pawn-lang/YSI.git ysi-tmp
-          ls ysi-tmp/pawno/include/
-          mkdir -p pawno/YSI
-          cp -r ysi-tmp/pawno/include/YSI/* pawno/YSI/ || cp -r ysi-tmp/pawno/include/* pawno/
-          ls pawno/YSI/internal/ | head -20
+          rm -f pawno/foreach.inc
+          wget https://raw.githubusercontent.com/IllidanS4/foreach/master/foreach.inc -O pawno/foreach.inc
+          head -20 pawno/foreach.inc
+          ls -lh pawno/foreach.inc
 
       - name: Compile SC-RP v0.21
         run: |
