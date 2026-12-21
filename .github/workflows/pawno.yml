@@ -20,10 +20,10 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Ganti foreach ke standalone - Biar gak butuh YSI
+      - name: Ganti foreach ke standalone
         run: |
           rm -f pawno/foreach.inc
-          wget https://raw.githubusercontent.com/IllidanS4/foreach/master/foreach.inc -O pawno/foreach.inc
+          wget https://raw.githubusercontent.com/openmultiplayer/foreach/master/foreach.inc -O pawno/foreach.inc
           head -20 pawno/foreach.inc
           ls -lh pawno/foreach.inc
 
