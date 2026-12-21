@@ -20,15 +20,16 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Download YSI 3.09 asli
+      - name: Ganti foreach YSI -> foreach standalone v19
         run: |
-          git checkout -- pawno/foreach.inc || true
-          wget -q https://github.com/pawn-lang/YSI/archive/refs/tags/3.09.0684.zip -O ysi.zip
-          unzip -q ysi.zip
-          cp -r YSI-3.09.0684/YSI pawno/YSI
-          cp -r YSI-3.09.0684/YSI_Data pawno/YSI_Data || true
-          find pawno -name "*.inc" -exec sed -i 's|YSI\\|YSI/|g; s|internal\\|internal/|g; s|YSI_Data\\|YSI_Data/|g' {} \;
-          ls -lh pawno/YSI/y_iterate.inc pawno/YSI/y_debug.inc
+          rm -rf pawno/YSI pawno/YSI_Data
+          rm -f pawno/foreach.inc
+          curl -fL -o pawno/foreach.inc https://raw.githubusercontent.com/openmultiplayer/foreach/master/foreach.inc || \
+          curl -fL -o pawno/foreach.inc https://raw.githubusercontent.com/Southclaws/foreach/master/foreach.inc || \
+          curl -fL -o pawno/foreach.inc https://raw.githubusercontent.com/pawn-lang/YSI/master/foreach.inc
+          ls -lh pawno/foreach.inc
+          head -20 pawno/foreach.inc
+          test $(wc -c < pawno/foreach.inc) -gt 20000 || (echo "FOREACH DOWNLOAD GAGAL, FILE KECIL" && exit 1)
           sed -i '/Please include/d' pawno/sscanf2.inc
           sed -i 's|#error|//#error|g' pawno/sscanf2.inc
 
