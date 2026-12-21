@@ -20,7 +20,7 @@ jobs:
           find . -name "libpawnc.so*" -exec cp {} ./ \;
           chmod +x ./pawncc
           export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
-          ./pawncc --version
+          ls -lh pawncc libpawnc.so*
 
       - name: Compile SC-RP v0.21
         run: |
