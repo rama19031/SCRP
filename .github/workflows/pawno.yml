@@ -25,7 +25,7 @@ jobs:
       - name: Compile SC-RP v0.21
         run: |
           export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
-          ./pawncc gamemodes/scrp.pwn -o gamemodes/scrp.amx -i pawno/include -;+ -(+ -d0 -Z-
+          ./pawncc gamemodes/scrp.pwn -o gamemodes/scrp.amx -i pawno/include "-;+" "-(+" -d0 -Z-
 
       - name: Upload AMX
         uses: actions/upload-artifact@v4
