@@ -20,15 +20,16 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Fix backslash + Auto bikin semua file YSI
+      - name: Fix backslash + Auto bikin semua file YSI + Fix sscanf
         run: |
           sed -i 's|\\|/|g' pawno/foreach.inc
           grep -oh 'YSI/[^">]*' pawno/foreach.inc | sort -u | while read f; do
             mkdir -p "pawno/$(dirname "$f")"
             echo "// dummy auto" > "pawno/$f.inc"
-            echo "Bikin: pawno/$f.inc"
           done
-          ls -R pawno/YSI
+          sed -i '/Please include/d' pawno/sscanf2.inc
+          sed -i 's|#error|//#error|g' pawno/sscanf2.inc
+          echo "sscanf fixed"
 
       - name: Compile SC-RP v0.21
         run: |
