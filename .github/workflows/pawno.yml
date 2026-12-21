@@ -12,11 +12,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download pawncc 3.2.3664 - WAJIB VERSI INI
+      - name: Download pawncc 3.10.10
         run: |
-          wget https://github.com/pawn-lang/compiler/releases/download/v3.2.3664/pawnc-3.2.3664-linux.tar.gz
-          tar -xzf pawnc-3.2.3664-linux.tar.gz
+          wget https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
+          tar -xzf pawnc-3.10.10-linux.tar.gz
           chmod +x pawncc
+          ls -la
 
       - name: Compile SC-RP v0.21
         run: |
