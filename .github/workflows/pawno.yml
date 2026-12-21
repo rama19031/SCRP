@@ -20,17 +20,17 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Fix YSI backslash doang + Auto bikin file YSI + Fix sscanf
+      - name: Fix YSI - y_iterate JANGAN dibikin dummy
         run: |
           sed -i 's|YSI\\|YSI/|g' pawno/foreach.inc
           sed -i 's|internal\\|internal/|g' pawno/foreach.inc
-          grep -oh 'YSI/[^">]*' pawno/foreach.inc | sort -u | while read f; do
-            mkdir -p "pawno/$(dirname "$f")"
-            echo "// dummy auto" > "pawno/$f.inc"
-          done
+          mkdir -p pawno/YSI/internal
+          echo "// dummy" > pawno/YSI/internal/y_natives.inc
+          echo "// dummy" > pawno/YSI/y_debug.inc
+          rm -f pawno/YSI/y_iterate.inc
+          ls -R pawno/YSI
           sed -i '/Please include/d' pawno/sscanf2.inc
           sed -i 's|#error|//#error|g' pawno/sscanf2.inc
-          grep -n "YSI/" pawno/foreach.inc | head -20
 
       - name: Compile SC-RP v0.21
         run: |
