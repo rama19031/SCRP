@@ -3,7 +3,12 @@ name: Compile SC-RP Lama
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:
+    paths:
+      - 'gamemodes/**'
+      - 'pawno/**'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [ main ]
 
 jobs:
   compile:
@@ -19,7 +24,13 @@ jobs:
           find . -name pawncc -type f -exec cp {} ./pawncc \;
           find . -name "libpawnc.so*" -exec cp {} ./ \;
           chmod +x ./pawncc
-          ls -lh pawncc libpawnc.so*
+
+      - name: Download YSI 3.09
+        run: |
+          wget https://github.com/pawn-lang/YSI/archive/refs/tags/v3.09.0684.zip -O ysi.zip
+          unzip -q ysi.zip
+          mkdir -p pawno/YSI
+          cp -r YSI-3.09.0684/pawno/include/YSI/* pawno/YSI/
 
       - name: Compile SC-RP v0.21
         run: |
