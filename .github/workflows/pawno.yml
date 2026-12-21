@@ -20,11 +20,13 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Bikin file YSI palsu - Biar foreach gak ngambek
+      - name: Fix backslash Windows ke slash Linux
         run: |
           mkdir -p pawno/YSI/internal
-          touch pawno/YSI/internal/y_natives.inc
           echo "// dummy - biar foreach lama bisa compile" > pawno/YSI/internal/y_natives.inc
+          sed -i 's|YSI\\internal\\y_natives|YSI/internal/y_natives|g' pawno/foreach.inc
+          sed -i 's|\\|/|g' pawno/foreach.inc
+          grep -n "y_natives" pawno/foreach.inc
           ls -R pawno/YSI
 
       - name: Compile SC-RP v0.21
