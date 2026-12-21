@@ -23,7 +23,9 @@ jobs:
       - name: Ganti foreach ke standalone
         run: |
           rm -f pawno/foreach.inc
-          wget https://raw.githubusercontent.com/openmultiplayer/foreach/master/foreach.inc -O pawno/foreach.inc
+          git clone --depth 1 https://github.com/openmultiplayer/foreach.git foreach-tmp
+          find foreach-tmp -name "foreach.inc" -type f
+          find foreach-tmp -name "foreach.inc" -type f -exec cp {} pawno/foreach.inc \;
           head -20 pawno/foreach.inc
           ls -lh pawno/foreach.inc
 
