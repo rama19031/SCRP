@@ -17,11 +17,14 @@ jobs:
           wget https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
           tar -xzf pawnc-3.10.10-linux.tar.gz
           find . -name pawncc -type f -exec cp {} ./pawncc \;
+          find . -name "libpawnc.so*" -exec cp {} ./ \;
           chmod +x ./pawncc
+          export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
           ./pawncc --version
 
       - name: Compile SC-RP v0.21
         run: |
+          export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
           ./pawncc gamemodes/scrp.pwn -o gamemodes/scrp.amx -i pawno/include -;+ -(+ -d0 -Z-
 
       - name: Upload AMX
