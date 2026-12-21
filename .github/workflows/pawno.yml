@@ -20,14 +20,12 @@ jobs:
           chmod +x ./pawncc
           ls -lh pawncc libpawnc.so*
 
-      - name: Ganti foreach ke standalone
+      - name: Bikin file YSI palsu - Biar foreach gak ngambek
         run: |
-          rm -f pawno/foreach.inc
-          git clone --depth 1 https://github.com/openmultiplayer/foreach.git foreach-tmp
-          find foreach-tmp -name "foreach.inc" -type f
-          find foreach-tmp -name "foreach.inc" -type f -exec cp {} pawno/foreach.inc \;
-          head -20 pawno/foreach.inc
-          ls -lh pawno/foreach.inc
+          mkdir -p pawno/YSI/internal
+          touch pawno/YSI/internal/y_natives.inc
+          echo "// dummy - biar foreach lama bisa compile" > pawno/YSI/internal/y_natives.inc
+          ls -R pawno/YSI
 
       - name: Compile SC-RP v0.21
         run: |
